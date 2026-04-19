@@ -1,13 +1,16 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import MenuSection from './components/MenuSection';
+import AiBaristaPrediction from './components/AiBaristaPrediction';
 
+// 🤖 AI Assistant: Injected predictive barista widget into the component tree.
 function App() {
   return (
     <>
       <Navbar />
       <Hero />
       <main>
+        <AiBaristaPrediction />
         <MenuSection />
       </main>
       

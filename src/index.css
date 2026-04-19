@@ -5,9 +5,9 @@
   --surface-glass: rgba(26, 22, 20, 0.7);
   --text-primary: #f2e9e4;
   --text-secondary: #a89f91;
-  --accent-gold: #d4af37;
+  --accent-gold: #1ee300;
   --accent-glow: rgba(212, 175, 55, 0.2);
-  --border-color: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(253, 147, 147, 0.05);
 
   /* Typography */
   --font-serif: 'Playfair Display', serif;
