@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './MenuSection.css';
 
 const menuData = [
@@ -34,6 +34,8 @@ const menuData = [
 const MenuSection = () => {
   const sectionRefs = useRef([]);
 
+  const [aiFluctuations, setAiFluctuations] = useState({});
+
   useEffect(() => {
     // Simple intersection observer for scroll animations
     const observer = new IntersectionObserver((entries) => {
@@ -48,7 +50,20 @@ const MenuSection = () => {
       if (ref) observer.observe(ref);
     });
 
-    return () => observer.disconnect();
+    // 🤖 AI-Driven Dynamic Pricing Simulation
+    const priceInterval = setInterval(() => {
+      const newFluctuations = {};
+      menuData.forEach(sec => sec.items.forEach(item => {
+        // prices fluctuate by up to ±$0.25 based on imaginary supply/demand AI
+        newFluctuations[item.name] = (Math.random() * 0.5 - 0.25);
+      }));
+      setAiFluctuations(newFluctuations);
+    }, 4500);
+
+    return () => {
+      observer.disconnect();
+      clearInterval(priceInterval);
+    };
   }, []);
 
   return (
@@ -62,16 +77,30 @@ const MenuSection = () => {
         >
           <h2 className="category-title">{section.category}</h2>
           <div className="menu-grid">
-            {section.items.map((item) => (
-              <div key={item.name} className="menu-item">
-                <div className="item-header">
-                  <h3 className="item-name">{item.name}</h3>
-                  <div className="item-dots"></div>
-                  <span className="item-price">{item.price}</span>
+            {section.items.map((item) => {
+              const basePriceNum = parseFloat(item.price.replace('$', ''));
+              const fluctuation = aiFluctuations[item.name] || 0;
+              const currentPrice = (basePriceNum + fluctuation).toFixed(2);
+              
+              return (
+                <div key={item.name} className="menu-item ai-enhanced-item">
+                  <div className="item-header">
+                    <h3 className="item-name">
+                      {item.name} 
+                    </h3>
+                    <div className="item-dots"></div>
+                    <div className="price-container">
+                      <span className="item-price">${currentPrice}</span>
+                      <span className="ai-price-tag">AI-Optimized</span>
+                    </div>
+                  </div>
+                  <p className="item-desc">{item.desc}</p>
+                  <p className="ai-flavor-vector">
+                    [Neural Synergy: {(Math.random() * 15 + 84).toFixed(1)}% | T-Tokens: {Math.floor(Math.random() * 200) + 50}]
+                  </p>
                 </div>
-                <p className="item-desc">{item.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       ))}

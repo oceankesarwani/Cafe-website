@@ -80,3 +80,14 @@
     font-size: 3.5rem;
   }
 }
+
+.ai-tagline {
+  animation: aiTextFade 1s alternate;
+  display: inline-block;
+  min-height: 2em;
+}
+
+@keyframes aiTextFade {
+  0% { opacity: 0; filter: blur(4px); transform: translateY(5px); }
+  100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+}
